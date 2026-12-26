@@ -68,6 +68,13 @@ The dashboard reads the file again whenever it changes, so a script that updates
 
 For the small charts, you can also add `day` and `year` to a company: lists of `[unix time, price]`.
 
+## Security
+
+- The dashboard runs only on your own computer. Other devices on your network cannot open it, and it refuses requests from other websites.
+- It has no accounts, passwords, keys or tracking, and it sends nothing to the internet.
+- Don't put it on a public server as it is. It has no sign-in, because it is built for one person on one computer.
+- Found a problem? Open an issue, but leave out anything private.
+
 ## Tests
 
 ```

@@ -10,6 +10,7 @@ Needs Python 3.8 or later and nothing else.
 import argparse
 import json
 import os
+import secrets
 import threading
 import time
 import urllib.parse
@@ -20,6 +21,9 @@ from filesource import FileSource
 from ratios import ratios
 from sample import Sample
 
+# The page may run only its own script and talk only to this program.
+CSP = ("default-src 'none'; script-src 'nonce-%s'; style-src 'unsafe-inline'; img-src data:; "
+       "connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
 PAGE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "page.html")
 
 
@@ -62,16 +66,22 @@ def handler(board, port):
     hosts = {"127.0.0.1:%d" % port, "localhost:%d" % port}
 
     class Handler(BaseHTTPRequestHandler):
+        timeout = 30
+        server_version, sys_version = "Dashboard", ""
+
         def log_message(self, *args):
             pass
 
         def do_GET(self):
             route = urllib.parse.urlparse(self.path).path
-            if self.headers.get("Host") not in hosts:
+            nonce = secrets.token_urlsafe(16)
+            # Refuse other names for this address, and requests made by other websites.
+            if (self.headers.get("Host") not in hosts
+                    or self.headers.get("Sec-Fetch-Site") in ("cross-site", "same-site")):
                 code, kind, body = 403, "text/plain", b"This page is only for this computer."
             elif route == "/":
                 with open(PAGE, "rb") as f:
-                    code, kind, body = 200, "text/html", f.read()
+                    code, kind, body = 200, "text/html", f.read().replace(b"@@NONCE@@", nonce.encode())
             elif route in ("/api/state", "/api/paths"):
                 data = board.state() if route == "/api/state" else board.paths()
                 code, kind, body = 200, "application/json", json.dumps(data).encode()
@@ -81,6 +91,11 @@ def handler(board, port):
             self.send_header("Content-Type", kind + "; charset=utf-8")
             self.send_header("Content-Length", str(len(body)))
             self.send_header("Cache-Control", "no-store")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("X-Frame-Options", "DENY")
+            self.send_header("Referrer-Policy", "no-referrer")
+            self.send_header("Cross-Origin-Resource-Policy", "same-origin")
+            self.send_header("Content-Security-Policy", CSP % nonce)
             self.end_headers()
             self.wfile.write(body)
 
