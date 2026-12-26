@@ -1,0 +1,25 @@
+{
+  "note": "Example file with two invented companies. Amounts are in rupees crore; shares are in crore.",
+  "companies": [
+    {
+      "code": "EX1", "name": "Example Maker", "sector": "Industrials", "lender": false,
+      "price": 500, "prev_close": 490,
+      "accounts": {
+        "year": "Mar 2026", "prev_year": "Mar 2025",
+        "rev": 10000, "op": 1500, "ebit": 1600, "ebitda": 2000, "int": 200, "pat": 1000,
+        "assets": 11000, "equity": 5500, "debt": 2200, "cash": 600, "minority": 0,
+        "ca": 4000, "cl": 2500, "cfo": 1200, "shares": 40, "dps": 5,
+        "rev0": 8000, "pat0": 800, "assets0": 9000, "equity0": 4500
+      }
+    },
+    {
+      "code": "EX2", "name": "Example Bank", "sector": "Financials", "lender": true,
+      "price": 200, "prev_close": 202,
+      "accounts": {
+        "year": "Mar 2026", "prev_year": "Mar 2025",
+        "rev": 5000, "pat": 1200, "assets": 100000, "equity": 10000, "shares": 100, "dps": 2,
+        "rev0": 4500, "pat0": 1000, "assets0": 90000, "equity0": 9000
+      }
+    }
+  ]
+}
