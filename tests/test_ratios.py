@@ -55,6 +55,7 @@ class Sources(unittest.TestCase):
             r = ratios(s.accounts[code], s.prices()[code][0], lender)
             self.assertIsNotNone(r["roe"], name)
             self.assertIsNotNone(r["pb"], name)
+            self.assertTrue(s.about[code], name)
 
     def test_file_changes_are_picked_up_and_errors_named(self):
         with open(EXAMPLE, encoding="utf-8") as f:

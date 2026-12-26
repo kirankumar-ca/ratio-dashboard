@@ -47,6 +47,7 @@ class Board:
             for code, name, sector, lender in s.companies:
                 (price, prev), f = self.last[code], s.accounts[code]
                 rows.append({"code": code, "name": name, "sector": sector, "lender": lender,
+                             "about": s.about.get(code, ""),
                              "price": price, "prev": prev, "f": f,
                              "r": ratios(f, price, lender), "r0": ratios(f, prev, lender)})
             return {"rows": rows, "session": True, "now": time.time(), "lastMove": self.moved,

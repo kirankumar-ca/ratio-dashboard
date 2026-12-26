@@ -2,7 +2,7 @@
   "note": "Example file with two invented companies. Amounts are in rupees crore; shares are in crore.",
   "companies": [
     {
-      "code": "EX1", "name": "Example Maker", "sector": "Industrials", "lender": false,
+      "code": "EX1", "name": "Example Maker", "sector": "Industrials", "about": "Makes machines", "lender": false,
       "price": 500, "prev_close": 490,
       "accounts": {
         "year": "Mar 2026", "prev_year": "Mar 2025",
@@ -13,7 +13,7 @@
       }
     },
     {
-      "code": "EX2", "name": "Example Bank", "sector": "Financials", "lender": true,
+      "code": "EX2", "name": "Example Bank", "sector": "Financials", "about": "Private bank", "lender": true,
       "price": 200, "prev_close": 202,
       "accounts": {
         "year": "Mar 2026", "prev_year": "Mar 2025",

@@ -44,6 +44,7 @@ class FileSource:
         done = {c["code"]: accounts(c) for c in rows}
         prices = {c["code"]: (float(c["price"]), float(c.get("prev_close") or c["price"])) for c in rows}
         self.companies = [(c["code"], c["name"], c.get("sector", "Other"), bool(c.get("lender"))) for c in rows]
+        self.about = {c["code"]: str(c.get("about", "")) for c in rows}
         self.accounts, self._prices, self.stamp = done, prices, stamp
         self._paths = {c["code"]: {"day": c.get("day", []), "year": c.get("year", [])} for c in rows}
         self.note = data.get("note", "Data from " + os.path.basename(self.path)

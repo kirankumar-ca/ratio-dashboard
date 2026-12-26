@@ -24,8 +24,11 @@ Your browser opens with 30 invented companies and simulated prices. Press Contro
 
 - **Market map:** each box is a company, sized by its market value. Colour the boxes by the day's change or by any ratio.
 - **Table:** all the ratios side by side, with shading that shows who is high and who is low.
+- **Companies:** every company grouped by sector, with what it does and each sector's share of the total value.
 - **Price against quality:** P/B against ROE, to see which companies cost more for the return they earn.
 - **Company panel:** the working behind each number, how the company ranks, and ROE split into its DuPont parts.
+
+![Companies grouped by sector](docs/companies.png)
 
 ![Price against quality chart](docs/price-against-quality.png)
 
@@ -50,7 +53,7 @@ python3 dashboard.py my-data.json
 
 The dashboard reads the file again whenever it changes, so a script that updates the prices makes the screen move. Check that your data provider allows the way you use its data, especially if you show the screen to other people.
 
-**Each company** needs `code`, `name`, `price` and `accounts`. You can add `sector`, `prev_close` and `lender` (`true` for banks, NBFCs and insurers).
+**Each company** needs `code`, `name`, `price` and `accounts`. You can add `sector`, `about` (what it does), `prev_close` and `lender` (`true` for banks, NBFCs and insurers).
 
 **`accounts`** uses rupees crore, with shares in crore:
 

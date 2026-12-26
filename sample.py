@@ -42,11 +42,47 @@ ROWS = [
     ("Chemicals A", "Materials", False, 90000, 36, .11, .74, 1.8, .22, -.12, .25),
 ]
 
+# What each invented company does, for the Companies tab.
+ABOUT = {
+    "Bank A": "Private bank",
+    "Bank B": "Private bank",
+    "Bank C": "Government-owned bank",
+    "Bank D": "Private bank",
+    "Finance company A": "Consumer loans (NBFC)",
+    "Insurer A": "Life and general insurance",
+    "Software A": "IT services",
+    "Software B": "IT services",
+    "Software C": "IT services",
+    "Software D": "Engineering software",
+    "Refinery A": "Oil refining and fuel",
+    "Telecom A": "Mobile and broadband",
+    "Soap maker A": "Soaps and home care",
+    "Foods A": "Packaged foods",
+    "Jewellery A": "Jewellery shops",
+    "Paints A": "Paints",
+    "Delivery app A": "Food and grocery delivery",
+    "Engineering A": "Construction projects",
+    "Defence A": "Defence electronics",
+    "Cars A": "Cars",
+    "Tractors A": "Tractors and SUVs",
+    "Medicines A": "Medicines",
+    "Power plants A": "Electricity generation",
+    "Power lines A": "Electricity transmission",
+    "Ports A": "Ports and logistics",
+    "Airline A": "Airline",
+    "Cement A": "Cement",
+    "Steel A": "Steel",
+    "Steel B": "Steel",
+    "Chemicals A": "Industrial chemicals",
+}
+
 
 class Sample:
     badge = "Sample data: invented companies"
     note = ("Every company, account and price on this screen is invented, to show how the dashboard works. "
             "It is a learning tool, not investment advice.")
+
+    about = ABOUT
 
     def __init__(self):
         rng = random.Random(30)
