@@ -6,7 +6,9 @@ See 21 financial ratios for 30 companies on one screen, watch them move with the
 
 Everything in the screenshots is **sample data**: the companies, accounts and prices are invented.
 
-## Try it
+**[Open it in your browser](https://kirankumar-ca.github.io/ratio-dashboard/)**, on a phone or a computer. Nothing to install.
+
+## Run it on your computer
 
 You need Python 3.8 or later. There is nothing else to install.
 
@@ -72,7 +74,8 @@ For the small charts, you can also add `day` and `year` to a company: lists of `
 
 - The dashboard runs only on your own computer. Other devices on your network cannot open it, and it refuses requests from other websites.
 - It has no accounts, passwords, keys or tracking, and it sends nothing to the internet.
-- Don't put it on a public server as it is. It has no sign-in, because it is built for one person on one computer.
+- The web version is a single page of invented data, with no server behind it.
+- Don't put the Python program on a public server as it is. It has no sign-in, because it is built for one person on one computer.
 - Found a problem? Open an issue, but leave out anything private.
 
 ## Tests
@@ -80,6 +83,8 @@ For the small charts, you can also add `day` and `year` to a company: lists of `
 ```
 python3 -m unittest discover -s tests
 ```
+
+After changing the page or the sample data, run `python3 build_site.py` to rebuild the web version in `docs/index.html`.
 
 ## Please note
 
